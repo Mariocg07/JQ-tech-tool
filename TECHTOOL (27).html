@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TECHTOOL</title>
+  <link rel="icon" type="image/x-icon" href="images/tool.ico">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+  <script src="https://biowasm.com/cdn/v3/aioli.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+
+    /* ── CSS VARIABLES — LIGHT ── */
+    :root {
+      --bg-base:      #f2f2f2;
+      --bg-surface:   #ffffff;
+      --bg-card:      #e8e8e8;
+      --bg-input:     #ffffff;
+      --border:       #cccccc;
+      --border-dim:   #dedede;
+      --accent:       #1a6bbf;
+      --accent-dim:   #1a6bbf18;
+      --accent-light: #e8f0fa;
+      --text:         #1a1a1a;
+      --text-muted:   #555555;
+      --text-dim:     #999999;
+      --danger:       #cc2222;
+      --success:      #1a7a3a;
+      --navbar-bg:    #ebebeb;
+      --btn-action-bg:#ffffff;
+      --btn-sec-bg:   #ffffff;
+      --code-bg:      #efefef;
+      --code-border:  #cccccc;
+      --code-text:    #1a1a1a;
+      --output-bg:    #e8e8e8;
+      --output-text:  #1a6bbf;
+      --checkbox-bg:  #ffffff;
+      --tour-dark:    #1a1a1a;
+    }
+
+    /* ── CSS VARIABLES — DARK ── */
+    [data-theme="dark"] {
+      --bg-base:      #1e1e1e;
+      --bg-surface:   #252526;
+      --bg-card:      #1a1a1a;
+      --bg-input:     #2d2d2d;
+      --border:       #3c3c3c;
+      --border-dim:   #333333;
+      --accent:       #4fc3f7;
+      --accent-dim:   #4fc3f720;
+      --accent-light: #1e2a33;
+      --text:         #d4d4d4;
+      --text-muted:   #858585;
+      --text-dim:     #555555;
+      --danger:       #f44747;
+      --success:      #4ec9b0;
+      --navbar-bg:    #181818;
+      --btn-action-bg:#2d2d2d;
+      --btn-sec-bg:   #2d2d2d;
+      --code-bg:      #1e1e1e;
+      --code-border:  #3c3c3c;
+      --code-text:    #4ec9b0;
+      --output-bg:    #1a1a1a;
+      --output-text:  #9cdcfe;
+      --checkbox-bg:  #2d2d2d;
+      --tour-dark:    #111111;
+    }
+
+    /* ── SMOOTH THEME TRANSITION ── */
+    *, *::before, *::after {
+      transition: background-color 0.25s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* ── BODY ── */
+    body {
+      background: var(--bg-base);
+      color: var(--text);
+      font-family: 'DM Mono', 'Courier New', monospace;
+      font-size: 15px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--navbar-bg) !important;
+      border-bottom: 1px solid var(--border-dim);
+      padding: 12px 24px;
+      box-shadow: 0 1px 4px rgba(60,70,120,0.07);
+    }
+
+    .navbar-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: var(--accent) !important;
+      letter-spacing: -0.02em;
+      font-size: 20px;
+    }
+    /* Keep logo red in both themes */
+    a.navbar-brand[style] {
+      color: var(--danger) !important;
+    }
+
+    .nav-link-pill {
+      font-size: 13px;
+      color: var(--text-muted) !important;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 12px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .nav-link-pill:hover {
+      color: var(--accent) !important;
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    /* ── MAIN CONTAINER ── */
+    .container {
+      max-width: 1200px;
+      padding: 28px 24px;
+    }
+
+    /* ── SECTION LABEL above table ── */
+    .section-label {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* ── TABLE ── */
+    #jq-table {
+      background: var(--bg-base) !important;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      color: var(--text);
+      border-collapse: separate;
+      border-spacing: 0;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      width: 100%;
+    }
+
+    #jq-table thead tr {
+      background: var(--bg-card) !important;
+    }
+    #jq-table tbody tr {
+      background: var(--bg-surface) !important;
+    }
+
+    #jq-table thead th,
+    #jq-table thead td {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    #jq-table thead td.vs-header {
+      background: var(--accent-light);
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+      border-left: 1px solid var(--border);
+      letter-spacing: 0.15em;
+      min-width: 60px;
+    }
+
+    #jq-table tbody tr {
+      transition: background 0.15s;
+    }
+
+    #jq-table tbody tr:hover {
+      background: var(--accent-light);
+    }
+
+    #jq-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    #jq-table td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--border-dim);
+      background: inherit;
+    }
+    #jq-table th {
+      background: inherit;
+    }
+
+    /* Row type labels (Pass / Classifier) */
+    #jq-table td.row-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-left: 16px;
+      white-space: nowrap;
+    }
+
+    #jq-table td.row-label.pass-color  { color: var(--accent); }
+    #jq-table td.row-label.class-color { color: var(--success); }
+
+    #jq-table td.vs-col {
+      background: var(--accent-light) !important;
+      border-left: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* Force Bootstrap table cells to respect theme */
+    #jq-table td,
+    #jq-table th,
+    #jq-table tr,
+    .table,
+    .table > :not(caption) > * > * {
+      background-color: transparent !important;
+      color: var(--text) !important;
+      border-color: var(--border-dim) !important;
+    }
+    #jq-table thead tr {
+      background: var(--bg-card) !important;
+    }
+    #jq-table tbody tr {
+      background: var(--bg-surface) !important;
+    }
+    #jq-table tbody tr:hover {
+      background: var(--accent-light) !important;
+    }
+
+    /* ── FORM CONTROLS ── */
+    .form-control {
+      background: var(--bg-input) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 6px !important;
+      color: var(--text) !important;
+      font-family: 'DM Mono', monospace !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      padding: 8px 12px !important;
+      transition: border-color 0.15s, box-shadow 0.15s !important;
+    }
+
+    .form-control:focus {
+      outline: none !important;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-dim) !important;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-dim) !important;
+    }
+
+    .form-check-input {
+      background-color: var(--bg-input) !important;
+      border: 1.5px solid var(--border) !important;
+      width: 18px !important;
+      height: 18px !important;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .form-check-input:checked {
+      background-color: var(--accent) !important;
+      border-color: var(--accent) !important;
+    }
+
+    /* ── CLASSIFIER CELL LAYOUT ── */
+    .classifier-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fa-edit {
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      transition: color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .fa-edit:hover {
+      color: var(--accent);
+    }
+
+    /* ── ACTION BUTTONS ── */
+    .btn-action {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      border-radius: 7px;
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-right: 8px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .btn-action:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    #generate-button {
+      background: var(--accent);
+      border: none;
+      color: #ffffff;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 7px;
+      padding: 8px 20px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      letter-spacing: 0.06em;
+    }
+
+    #generate-button:hover {
+      opacity: 0.85;
+    }
+
+    /* ── QUERY / INPUT / OUTPUT PANELS ── */
+    #query {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px !important;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    #input {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border);
+      border-radius: 12px 0 0 12px;
+      padding: 18px !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    #output {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border);
+      border-left: none;
+      border-radius: 0 12px 12px 0;
+      padding: 18px !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+      font-weight: 700;
+    }
+
+    textarea.form-control {
+      background: var(--code-bg) !important;
+      border: 1px solid var(--code-border) !important;
+      color: var(--code-text) !important;
+      font-size: 14px !important;
+      line-height: 2.0 !important;
+      font-weight: 500 !important;
+      border-radius: 8px !important;
+      resize: vertical;
+    }
+
+    #output-json {
+      background: var(--output-bg) !important;
+      color: var(--output-text) !important;
+      border-color: var(--code-border) !important;
+    }
+
+    /* ── MODAL ── */
+    .modal-content {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 14px;
+      color: var(--text) !important;
+      font-family: 'DM Mono', monospace;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.28);
+    }
+
+    .modal-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      border-radius: 14px 14px 0 0;
+      padding: 16px 22px;
+    }
+
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 0 0 14px 14px;
+      padding: 14px 22px;
+    }
+
+    .btn-close {
+      opacity: 0.4;
+    }
+
+    .btn-close:hover {
+      opacity: 0.8;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text-muted) !important;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      border-radius: 6px;
+      padding: 8px 18px;
+    }
+
+    .btn-secondary:hover {
+      color: var(--text) !important;
+      border-color: #aaa !important;
+    }
+
+    .btn-primary {
+      background: var(--accent) !important;
+      border: none !important;
+      color: #ffffff !important;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 8px 20px;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .modal-body label {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .img-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      width: 100%;
+      height: 300px;
+    }
+
+    /* ── SCROLLBAR ── */
+    .row-delete-icon {
+      color: var(--border);
+      cursor: pointer;
+      font-size: 15px;
+      transition: color 0.15s;
+    }
+
+    .row-delete-icon:hover {
+      color: var(--danger);
+    }
+
+    /* ── MODEL TYPE HINT ── */
+    .model-hint-bubble {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 10px);
+      transform: translateX(-50%);
+      background: var(--tour-dark);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 14px 18px;
+      width: 280px;
+      font-size: 12px;
+      line-height: 1.6;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      z-index: 9999;
+      animation: hintFadeIn 0.25s ease;
+    }
+
+    .model-hint-bubble::before {
+      content: '';
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 7px solid #1a1d23;
+    }
+
+    .model-hint-bubble .hint-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .model-hint-bubble .hint-close {
+      margin-left: auto;
+      cursor: pointer;
+      opacity: 0.5;
+      font-size: 15px;
+      line-height: 1;
+      transition: opacity 0.15s;
+    }
+    .model-hint-bubble .hint-close:hover { opacity: 1; }
+
+    .model-hint-bubble .hint-option {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .model-hint-bubble .hint-option .hint-badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      padding: 1px 7px;
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 1px;
+      letter-spacing: 0.04em;
+    }
+
+    .model-hint-bubble .hint-option.hint-cls .hint-badge {
+      background: var(--success);
+    }
+
+    .model-hint-bubble .hint-option p {
+      margin: 0;
+      font-size: 11px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+    }
+
+    @keyframes hintFadeIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+
+    /* ══════════════════════════════════════════════
+       GUIDED TOUR
+    ══════════════════════════════════════════════ */
+
+    /* Dark overlay */
+    #tour-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0); /* starts transparent */
+      z-index: 8000;
+      pointer-events: none;
+      transition: background 0.35s;
+    }
+    #tour-overlay.active { background: rgba(10,12,20,0.72); pointer-events: all; }
+
+    /* Highlight ring around target */
+    #tour-spotlight {
+      position: fixed;
+      border-radius: 8px;
+      box-shadow: 0 0 0 3px var(--accent), 0 0 0 9999px rgba(10,12,20,0.68);
+      z-index: 8100;
+      pointer-events: none;
+      /* No transition on position — we set it only after scroll settles */
+      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* Tour card */
+    #tour-card {
+      position: fixed;
+      z-index: 8200;
+      width: 340px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.22);
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(.4,0,.2,1);
+      font-family: 'DM Mono', monospace;
+    }
+
+    #tour-card .tc-header {
+      background: var(--tour-dark);
+      padding: 14px 18px 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    #tour-card .tc-header .tc-wheel {
+      font-size: 22px; line-height: 1;
+    }
+    #tour-card .tc-header .tc-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 15px; color: #fff; flex: 1;
+    }
+    #tour-card .tc-header .tc-step-badge {
+      background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 700;
+      border-radius: 20px; padding: 2px 10px;
+      letter-spacing: 0.05em;
+    }
+
+    #tour-card .tc-progress {
+      height: 3px; background: #e4e7ed;
+    }
+    #tour-card .tc-progress-bar {
+      height: 100%; background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    #tour-card .tc-body {
+      padding: 16px 18px 14px;
+    }
+    #tour-card .tc-body p {
+      margin: 0; font-size: 13px; line-height: 1.7;
+      color: var(--text);
+    }
+    #tour-card .tc-body .tc-tip {
+      margin-top: 10px; padding: 8px 12px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: 12px; color: var(--accent);
+      opacity: 0.95;
+      line-height: 1.5;
+    }
+
+    #tour-card .tc-footer {
+      padding: 10px 18px 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    #tour-card .tc-footer .tc-dots {
+      display: flex; gap: 5px; flex: 1;
+    }
+    #tour-card .tc-footer .tc-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--border); transition: background 0.2s, transform 0.2s;
+    }
+    #tour-card .tc-footer .tc-dot.active {
+      background: var(--accent); transform: scale(1.3);
+    }
+    .tc-btn {
+      background: var(--bg-card); border: none; border-radius: 7px;
+      font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600;
+      padding: 7px 16px; cursor: pointer; color: var(--text);
+      transition: all 0.15s;
+    }
+    .tc-btn:hover { background: var(--border-dim); }
+    .tc-btn.tc-btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .tc-btn.tc-btn-primary:hover { opacity: 0.88; }
+    .tc-btn.tc-btn-finish {
+      background: var(--success); color: #fff;
+    }
+    .tc-btn.tc-btn-finish:hover { opacity: 0.88; }
+    .tc-skip {
+      font-size: 11px; color: var(--text-muted);
+      cursor: pointer; text-decoration: underline;
+      margin-right: auto;
+      background: none; border: none;
+      font-family: 'DM Mono', monospace;
+    }
+    .tc-skip:hover { color: var(--danger); }
+
+    /* Steering wheel button */
+    #tour-trigger {
+      background: none; border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 10px;
+      cursor: pointer; font-size: 20px; line-height: 1;
+      color: var(--text-muted); transition: all 0.15s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    #tour-trigger:hover {
+      border-color: var(--accent); background: var(--accent-light);
+      color: var(--accent);
+    }
+    #tour-trigger span {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    @keyframes tourFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── THEME TOGGLE ── */
+    #theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+    }
+    #theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+    #theme-toggle .toggle-track {
+      width: 32px; height: 18px;
+      background: var(--border);
+      border-radius: 9px;
+      position: relative;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] #theme-toggle .toggle-track {
+      background: var(--accent);
+    }
+    #theme-toggle .toggle-thumb {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    [data-theme="dark"] #theme-toggle .toggle-thumb {
+      transform: translateX(14px);
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar navbar-expand-sm">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="index.html?query=" style="color:#cc2222 !important; font-size:20px; font-weight:900; letter-spacing:0.04em;">TECHTOOL</a>
+
+      <div style="margin-left: 14px; display:flex; align-items:center; gap:12px; position:relative;">
+        <select id="global-model-type" class="form-control" style="font-size:13px; padding:4px 8px; height:auto; width:auto; font-family:'DM Mono',monospace;" onchange="handleModelTypeChange()">
+          <option value="">-- model type --</option>
+          <option value="detector">Detector Only Model</option>
+          <option value="classifier">Detector Classifier Model</option>
+        </select>
+
+        <!-- Model type hint bubble — hidden once user selects -->
+        <div id="model-hint-bubble" class="model-hint-bubble">
+          <div class="hint-title">
+            <i class="fas fa-lightbulb" style="color:#f59e0b;"></i>
+            Choose your model type
+            <span class="hint-close" onclick="dismissHint()" title="Got it">×</span>
+          </div>
+          <div class="hint-option">
+            <span class="hint-badge">DET</span>
+            <p><strong style="color:#fff;">Detector Only</strong> — the model just detects objects. Pass = object found.</p>
+          </div>
+          <div class="hint-option hint-cls">
+            <span class="hint-badge">CLS</span>
+            <p><strong style="color:#fff;">Detector + Classifier</strong> — detects objects <em>and</em> classifies them. Pass = classified as a specific label.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-left: 14px;">
+        <a class="nav-link-pill"
+           href="https://confluence.teslamotors.com/display/SCOA/JQ+Query+Structures"
+           target="_blank">
+          JQ Confluence ↗
+        </a>
+      </div>
+
+      <div style="margin-left: 10px;">
+        <button id="tour-trigger" onclick="startTour()" title="Start guided tour">
+          🎡 <span>Tour</span>
+        </button>
+      </div>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item">
+            <button id="theme-toggle" onclick="toggleTheme()" title="Toggle dark / light mode">
+              <span id="theme-icon">☀️</span>
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span id="theme-label">Light</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="BBT.html">JSON BB</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="container">
+
+    <!-- Filter Builder Table -->
+    <span class="section-label">Filter Builder</span>
+
+    <!-- Option Codes Panel -->
+    <div id="option-codes-panel" style="margin-bottom:14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span style="font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); font-weight:600;">Option Codes</span>
+      <div id="option-codes-list" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"></div>
+      <button class="btn-action" onclick="addOptionCode()" style="padding:4px 12px; font-size:13px;">+ Add Code</button>
+    </div>
+
+    <table id="jq-table" class="table">
+      <thead>
+        <tr>
+          <th style="width:32px;"></th>
+          <th>Detector</th>
+          <th>Thing</th>
+          <th>Pass Options</th>
+          <td class="vs-header">VS</td>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- ── Object row ── -->
+        <tr class="row-color-1">
+
+          <td style="width:32px; text-align:center; vertical-align:middle;">
+            <i class="fas fa-trash-alt row-delete-icon" onclick="deleteRow(this)" title="Delete row"></i>
+          </td>
+
+          <td>
+            <input type="text" value="Detector" class="form-control" style="margin-bottom:5px;">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span style="font-size:13px; color:var(--text-muted); white-space:nowrap;">det conf</span>
+              <div style="position:relative; flex:1;">
+                <input type="number" min="0" max="100" step="1" value="" placeholder="—"
+                       class="form-control det-conf-input"
+                       style="font-size:13px; padding:3px 20px 3px 7px;">
+                <span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--text-muted); pointer-events:none;">%</span>
+              </div>
+            </div>
+          </td>
+
+          <td>
+            <input type="text" value="Part" class="form-control" style="margin-bottom:5px;">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span style="font-size:13px; color:var(--text-muted); white-space:nowrap;">qty ≥</span>
+              <input type="number" min="1" step="1" value="" placeholder="—"
+                     class="form-control qty-input"
+                     style="font-size:13px; padding:3px 7px;">
+            </div>
+          </td>
+
+          <td>
+            <div class="classifier-wrapper">
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+                  <input type="checkbox" class="form-check-input classify-cb"
+                         style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
+                  classify
+                </label>
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+                  <input type="checkbox" class="form-check-input not-visible-det-cb"
+                         style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
+                  not visible (det)
+                </label>
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+                  <input type="checkbox" class="form-check-input not-visible-cls-cb"
+                         style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
+                  not visible (cls)
+                </label>
+                <div class="per-row-classifier-name" style="display:none; flex-direction:column; gap:4px; margin-left:18px;">
+                  <label style="font-size:13px; color:var(--text-muted); margin:0;">classifier name</label>
+                  <input type="text" value="Classifier" class="form-control row-classifier-name-input"
+                         style="font-size:13px; padding:3px 7px;">
+                  <div style="display:flex; gap:5px; align-items:center; margin-top:2px;">
+                    <span style="font-size:13px; color:var(--text-muted); white-space:nowrap;">conf</span>
+                    <div style="position:relative; flex:1;">
+                      <input type="number" min="0" max="100" step="1" value="" placeholder="—"
+                             class="form-control cls-conf-input"
+                             style="font-size:13px; padding:3px 20px 3px 7px;">
+                      <span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--text-muted); pointer-events:none;">%</span>
+                    </div>
+                  </div>
+                </div>
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--danger);">
+                  <input type="checkbox" class="form-check-input fail-cb"
+                         style="width:17px;height:17px;accent-color:var(--danger);cursor:pointer;flex-shrink:0;">
+                  fail
+                </label>
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+                  <input type="checkbox" class="form-check-input roi-cb"
+                         style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;"
+                         onchange="toggleRoiEdit(this)">
+                  add ROI
+                </label>
+              </div>
+
+              <!-- Hidden ROI inputs — read by populateModal() and generateStatements() -->
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="X"     value="0" style="width:50px;">
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="Y"     value="0" style="width:50px;">
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="X+W"   value="0" style="width:50px;">
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="Y+H"   value="0" style="width:50px;">
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="Max-W" value="0" style="width:50px;">
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="Min-W" value="0" style="width:50px;">
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="Max-H" value="0" style="width:50px;">
+              <input type="number" class="form-control form-control-sm me-1 d-none" title="Min-H" value="0" style="width:50px;">
+
+              <i class="fas fa-edit roi-edit-icon"
+                 data-bs-toggle="modal"
+                 data-bs-target="#editModal"
+                 onclick="populateModal(this)"
+                 style="display:none;">
+              </i>
+            </div>
+          </td>
+
+          <td class="vs-col">
+            <input type="checkbox" class="form-check-input" style="margin:0 auto;display:block;">
+          </td>
+
+        </tr>
+
+        <!-- ── Classifier name row ── -->
+        <tr data-row-type="classifier">
+
+          <td></td>
+
+          <td class="row-label class-color">Classifier</td>
+
+          <td></td>
+
+          <td>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <!-- Editable classifier name — used in pass statement -->
+              <div style="flex:1;">
+                <label style="font-size:13px; margin-bottom:3px;">Classifier Name</label>
+                <input type="text"
+                       value="Classifier"
+                       class="form-control classifier-name-input"
+                       placeholder="e.g. Classifier"
+                       title="CLASSIFIER_NAME">
+              </div>
+              <!-- Editable pass output classification value -->
+              <div style="flex:1;">
+                <label style="font-size:13px; margin-bottom:3px;">Pass Output Name</label>
+                <input type="text"
+                       value="Pass"
+                       class="form-control classifier-output-input"
+                       placeholder="e.g. Pass"
+                       title="CLASSIFIER_OUTPUT">
+              </div>
+            </div>
+          </td>
+
+          <td class="vs-col"></td>
+
+        </tr>
+
+        <!-- ── Pass row ── -->
+        <tr data-row-type="pass">
+
+          <td></td>
+
+          <td class="row-label pass-color" style="white-space:nowrap;">
+            Pass
+          </td>
+
+          <td></td>
+
+          <td></td>
+
+          <td class="vs-col">
+            <input type="checkbox" class="form-check-input" style="margin:0 auto;display:block;">
+          </td>
+
+        </tr>
+
+      </tbody>
+    </table>
+
+    <!-- Action Buttons -->
+    <div style="margin-bottom: 24px;">
+      <button id="add-row-button"    class="btn-action">+ Add Object</button>
+      <button id="add-column-button" class="btn-action">+ Add Visibility Statement</button>
+      <button id="generate-button"   style="visibility:hidden;">Update Statements</button>
+    </div>
+
+    <!-- ── Query / Input / Output panels ── -->
+    <div id="top"></div>
+    <div id="content">
+      <div class="container-fluid mt-2">
+
+        <!-- Query textarea -->
+        <div class="row mb-3">
+          <div id="query" class="col-sm-12">
+            <label for="filter">Query</label>
+            <textarea
+              id="filter"
+              name="filter"
+              autocapitalize="off"
+              autocomplete="on"
+              spellcheck="false"
+              autocorrect="off"
+              autofocus
+              class="form-control resizable"
+              rows="14">
+            </textarea>
+          </div>
+        </div>
+
+        <!-- Input + Output textareas -->
+        <div class="row">
+
+          <div id="input" class="col-sm-9">
+            <label for="input-json">Input</label>
+            <textarea
+              id="input-json"
+              name="input"
+              placeholder="Paste your input JSON here"
+              autocapitalize="off"
+              autocomplete="off"
+              spellcheck="false"
+              autocorrect="off"
+              class="form-control resizable"
+              rows="14">
+            </textarea>
+          </div>
+
+          <div id="output" class="col-sm-3">
+            <label for="output-json">Result</label>
+            <textarea
+              id="output-json"
+              placeholder="Output will appear here"
+              class="form-control resizable"
+              rows="14"
+              readonly>
+            </textarea>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /.container -->
+
+
+  <!-- ── ROI MODAL ── -->
+  <div class="modal fade" id="editModal" tabindex="-1"
+       aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="editModalLabel">ROI Values</h5>
+          <button type="button" class="btn-close"
+                  data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="container-fluid">
+            <div class="row">
+
+              <!-- Image / cropper -->
+              <div class="col-md-8">
+                <div class="img-container">
+                  <img id="image" style="max-width:100%; height:auto;">
+                </div>
+                <input type="file" id="imageInput" accept="image/*" class="form-control">
+              </div>
+
+              <!-- Dynamic ROI fields -->
+              <div class="col-md-4">
+                <form id="edit-form">
+                  <div class="form-group">
+                    <!-- Populated by populateModal() -->
+                  </div>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary"
+                  data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary"
+                  onclick="saveChanges()">Save changes</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── JAVASCRIPT ── -->
+  <script>
+
+    let CLI;
+    var currentEditingInput;
+
+
+    // ────────────────────────────────────────────
+    // OPTION CODES
+    // ────────────────────────────────────────────
+    function addOptionCode() {
+      const list = document.getElementById('option-codes-list');
+      const id   = 'oc-' + Date.now();
+      const div  = document.createElement('div');
+      div.style.cssText = 'display:flex; align-items:center; gap:4px;';
+      div.innerHTML = `
+        <input type="text" id="${id}" placeholder="e.g. ABC123"
+               class="form-control option-code-input"
+               style="width:110px; font-size:13px; padding:4px 8px;"
+               oninput="generateStatements()">
+        <i class="fas fa-times" style="color:var(--text-muted); cursor:pointer; font-size:13px;"
+           title="Remove" onclick="this.parentElement.remove(); generateStatements();"></i>`;
+      list.appendChild(div);
+    }
+
+
+    // ────────────────────────────────────────────
+    // DELETE ROW
+    // ────────────────────────────────────────────
+    function deleteRow(icon) {
+      const row = icon.closest('tr');
+      row.parentNode.removeChild(row);
+      generateStatements();
+    }
+
+
+    // ────────────────────────────────────────────
+    // HANDLE MODEL TYPE DROPDOWN CHANGE
+    // Shows classify checkbox for classifier model, hides for detector only
+    // ────────────────────────────────────────────
+    function handleModelTypeChange() {
+      dismissHint();
+      generateStatements();
+    }
+
+    function dismissHint() {
+      const bubble = document.getElementById('model-hint-bubble');
+      if (bubble) {
+        bubble.style.animation = 'none';
+        bubble.style.opacity   = '0';
+        bubble.style.transform = 'translateX(-50%) translateY(-6px)';
+        bubble.style.transition = 'opacity 0.2s, transform 0.2s';
+        setTimeout(() => bubble.remove(), 200);
+      }
+      try { localStorage.setItem('techtool-hint-dismissed', '1'); } catch(e) {}
+    }
+
+
+    // ────────────────────────────────────────────
+    // TOGGLE PER-ROW CLASSIFIER NAME INPUT
+    // Shows classifier name field when classify is checked
+    // ────────────────────────────────────────────
+    function togglePerRowClassifier(e) {
+      const cb      = e.target;
+      const wrapper = cb.closest('.classifier-wrapper');
+      const nameDiv = wrapper && wrapper.querySelector('.per-row-classifier-name');
+      if (nameDiv) {
+        nameDiv.style.display = cb.checked ? 'flex' : 'none';
+      }
+      generateStatements();
+    }
+
+
+    // ────────────────────────────────────────────
+    // TOGGLE ROI EDIT ICON
+    // Shows/hides the pencil icon based on the add ROI checkbox
+    // ────────────────────────────────────────────
+    function toggleRoiEdit(cb) {
+      const wrapper = cb.closest('.classifier-wrapper');
+      const icon    = wrapper.querySelector('.roi-edit-icon');
+      if (icon) {
+        icon.style.display = cb.checked ? 'inline' : 'none';
+      }
+      // If unchecked, reset all ROI values to 0
+      if (!cb.checked) {
+        wrapper.querySelectorAll('input[type="number"]').forEach(inp => inp.value = 0);
+        generateStatements();
+      }
+    }
+
+
+    // ────────────────────────────────────────────
+    // SETUP — boot Aioli/jq WASM and attach events
+    // ────────────────────────────────────────────
+    // ────────────────────────────────────────────
+    // THEME TOGGLE
+    // ────────────────────────────────────────────
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon  = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (theme === 'dark') {
+        if (icon)  icon.textContent  = '🌙';
+        if (label) label.textContent = 'Dark';
+      } else {
+        if (icon)  icon.textContent  = '☀️';
+        if (label) label.textContent = 'Light';
+      }
+      try { localStorage.setItem('techtool-theme', theme); } catch(e) {}
+    }
+
+
+    async function setup() {
+
+      // Restore saved theme
+      try {
+        const saved = localStorage.getItem('techtool-theme');
+        if (saved) setTheme(saved);
+      } catch(e) {}
+
+      // Hide hint if user already dismissed it in a previous session
+      try {
+        if (localStorage.getItem('techtool-hint-dismissed')) {
+          const b = document.getElementById('model-hint-bubble');
+          if (b) b.remove();
+        }
+      } catch(e) {}
+
+      let params = (new URL(document.location)).searchParams;
+
+      if (params.has('query')) {
+        document.getElementById("filter").value = params.get('query');
+      }
+
+      CLI = await new Aioli("jq/1.7");
+
+      document.getElementById("filter").addEventListener('input', delayedJq);
+      document.getElementById("input-json").addEventListener('input', delayedJq);
+      document.getElementById("generate-button").addEventListener('click', jq);
+      document.getElementById("generate-button").addEventListener('click', generateStatements);
+      document.getElementById("add-column-button").addEventListener("click", addColumn);
+      document.getElementById("add-row-button").addEventListener("click", addRow);
+
+      attachTableListeners();
+      jq();
+    }
+
+    setup();
+
+
+    // ────────────────────────────────────────────
+    // JQ WASM RUNNER
+    // ────────────────────────────────────────────
+    async function jq() {
+
+      let data  = document.getElementById("input-json").value;
+      let query = document.getElementById("filter").value;
+      let params = (new URL(document.location)).searchParams;
+      let options = ["--monochrome-output"];
+
+      params.set('query', query);
+      const url = new URL(document.location);
+      url.search = params.toString();
+      window.history.replaceState({}, '', url);
+
+      await CLI.fs.writeFile("test.json", data);
+      options.push(query);
+      options.push("test.json");
+
+      let output = await CLI.exec("jq", options);
+      document.getElementById("output-json").value = output;
+    }
+
+    function debounce(callback, interval) {
+      let id;
+      return function (...args) {
+        clearTimeout(id);
+        id = setTimeout(() => callback.apply(this, args), interval);
+      };
+    }
+
+    let delayedJq = debounce(jq, 400);
+
+
+    // ────────────────────────────────────────────
+    // ADD COLUMN
+    // ────────────────────────────────────────────
+    function addColumn() {
+
+      var table = document.getElementById("jq-table");
+      var colCount = table.rows[0].cells.length;
+
+      // Header
+      var th = table.rows[0].insertCell(colCount);
+      th.innerHTML   = 'VS';
+      th.className   = 'vs-header';
+
+      // Data rows (skip Pass and Classifier rows — they get empty vs-col cells)
+      for (var i = 1; i < table.rows.length; i++) {
+        var cell = table.rows[i].insertCell(colCount);
+        cell.className = 'vs-col';
+
+        // Object rows and Pass row get a checkbox; Classifier name row stays empty
+        var rowType = table.rows[i].cells[0].getAttribute('data-row-type');
+        var isClassifierNameRow = table.rows[i].querySelector('.classifier-name-input');
+        if (!isClassifierNameRow) {
+          cell.innerHTML = `<input type="checkbox" class="form-check-input" style="margin:0 auto;display:block;">`;
+        }
+      }
+
+      attachTableListeners();
+    }
+
+
+    // ────────────────────────────────────────────
+    // ADD ROW (object row only)
+    // ────────────────────────────────────────────
+    function addRow() {
+
+      var table    = document.getElementById("jq-table");
+      var rowCount = table.rows.length;
+
+      // Insert before the last row (Pass row)
+      var newRow = table.insertRow(rowCount - 1);
+
+      // Cell 0 — Delete icon
+      var deleteCell = newRow.insertCell(0);
+      deleteCell.style.cssText = 'width:32px; text-align:center; vertical-align:middle;';
+      deleteCell.innerHTML = `<i class="fas fa-trash-alt row-delete-icon" onclick="deleteRow(this)" title="Delete row"></i>`;
+
+      // Cell 1 — Detector name + confidence
+      newRow.insertCell(1).innerHTML = `
+        <input type="text" value="Detector" class="form-control" style="margin-bottom:5px;">
+        <div style="display:flex; gap:5px; align-items:center;">
+          <span style="font-size:13px; color:var(--text-muted); white-space:nowrap;">det conf</span>
+          <div style="position:relative; flex:1;">
+            <input type="number" min="0" max="100" step="1" value="" placeholder="—"
+                   class="form-control det-conf-input"
+                   style="font-size:13px; padding:3px 20px 3px 7px;">
+            <span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--text-muted); pointer-events:none;">%</span>
+          </div>
+        </div>`;
+
+      // Cell 2 — Thing / classification value + quantity
+      newRow.insertCell(2).innerHTML = `
+        <input type="text" value="Part" class="form-control" style="margin-bottom:5px;">
+        <div style="display:flex; gap:5px; align-items:center;">
+          <span style="font-size:13px; color:var(--text-muted); white-space:nowrap;">qty ≥</span>
+          <input type="number" min="1" step="1" value="" placeholder="—"
+                 class="form-control qty-input"
+                 style="font-size:13px; padding:3px 7px;">
+        </div>`;
+
+      // Cell 3 — Classifier checkbox + hidden ROI inputs + edit icon
+      newRow.insertCell(3).innerHTML = `
+        <div class="classifier-wrapper">
+
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+              <input type="checkbox" class="form-check-input classify-cb"
+                     style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
+              classify
+            </label>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+              <input type="checkbox" class="form-check-input not-visible-det-cb"
+                     style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
+              not visible (det)
+            </label>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+              <input type="checkbox" class="form-check-input not-visible-cls-cb"
+                     style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
+              not visible (cls)
+            </label>
+            <div class="per-row-classifier-name" style="display:none; flex-direction:column; gap:4px; margin-left:18px;">
+              <label style="font-size:13px; color:var(--text-muted); margin:0;">classifier name</label>
+              <input type="text" value="Classifier" class="form-control row-classifier-name-input"
+                     style="font-size:13px; padding:3px 7px;">
+              <div style="display:flex; gap:5px; align-items:center; margin-top:2px;">
+                <span style="font-size:13px; color:var(--text-muted); white-space:nowrap;">conf</span>
+                <div style="position:relative; flex:1;">
+                  <input type="number" min="0" max="100" step="1" value="" placeholder="—"
+                         class="form-control cls-conf-input"
+                         style="font-size:13px; padding:3px 20px 3px 7px;">
+                  <span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--text-muted); pointer-events:none;">%</span>
+                </div>
+              </div>
+            </div>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--danger);">
+              <input type="checkbox" class="form-check-input fail-cb"
+                     style="width:17px;height:17px;accent-color:var(--danger);cursor:pointer;flex-shrink:0;">
+              fail
+            </label>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0; text-transform:none; letter-spacing:0; font-size:13px; color:var(--text-muted);">
+              <input type="checkbox" class="form-check-input roi-cb"
+                     style="width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;"
+                     onchange="toggleRoiEdit(this)">
+              add ROI
+            </label>
+          </div>
+
+          ${["X","Y","X+W","Y+H","Max-W","Min-W","Max-H","Min-H"].map(t =>
+            `<input type="number"
+                    class="form-control form-control-sm me-1 d-none"
+                    title="${t}" value="0" style="width:50px;">`
+          ).join('\n          ')}
+
+          <i class="fas fa-edit roi-edit-icon"
+             data-bs-toggle="modal"
+             data-bs-target="#editModal"
+             onclick="populateModal(this)"
+             style="display:none;">
+          </i>
+
+        </div>`;
+
+      // VS columns — checkbox in each
+      for (var j = 4; j < table.rows[0].cells.length; j++) {
+        var cell = newRow.insertCell(j);
+        cell.className = 'vs-col';
+        cell.innerHTML = `<input type="checkbox" class="form-check-input" style="margin:0 auto;display:block;">`;
+      }
+
+      attachTableListeners();
+    }
+
+
+    // ────────────────────────────────────────────
+    // ATTACH TABLE LISTENERS
+    // ────────────────────────────────────────────
+    function attachTableListeners() {
+
+      const table  = document.getElementById("jq-table");
+      const inputs = table.querySelectorAll('input[type="text"], input[type="checkbox"], input[type="number"]');
+
+      // Show/hide per-row classifier name input when classify-cb toggled
+      table.querySelectorAll('.classify-cb').forEach(cb => {
+        cb.removeEventListener('change', togglePerRowClassifier);
+        cb.addEventListener('change', togglePerRowClassifier);
+      });
+
+      // Also listen to classifier name, output name fields and model type dropdowns
+      document.querySelectorAll('.classifier-output-input, .classifier-name-input').forEach(input => {
+        input.removeEventListener('input', generateStatements);
+        input.addEventListener('input', generateStatements);
+      });
+      // model-type-select uses handleModelTypeChange (set via onchange attr) — no extra listener needed
+
+      inputs.forEach(input => {
+        input.removeEventListener('input', generateStatements);
+        input.addEventListener('input', generateStatements);
+      });
+    }
+
+
+    // ────────────────────────────────────────────
+    // POPULATE ROI MODAL
+    // ────────────────────────────────────────────
+    function populateModal(icon) {
+
+      const wrapper = icon.closest('.classifier-wrapper');
+      currentEditingInput = wrapper.querySelectorAll('input[type="number"]');
+
+      var formGroup = document.getElementById('edit-form').querySelector('.form-group');
+      formGroup.innerHTML = '';
+      let html = '';
+
+      currentEditingInput.forEach((input, index) => {
+
+        var title = input.getAttribute('title');
+
+        if (index % 2 === 0) {
+          if (index > 0) html += '</div>';
+          html += '<div class="row g-2 mb-1">';
+        }
+
+        html += `
+          <div class="col-md-6">
+            <div class="mb-2">
+              <label class="form-label">${title}</label>
+              <input type="number"
+                     class="form-control"
+                     value="${input.value}"
+                     title="Attribute ${index + 1}"
+                     data-index="${index}">
+            </div>
+          </div>`;
+
+        if (index === currentEditingInput.length - 1) html += '</div>';
+      });
+
+      if (currentEditingInput.length % 2 !== 0) html += '</div>';
+
+      formGroup.innerHTML = html;
+    }
+
+
+    // ────────────────────────────────────────────
+    // SAVE ROI MODAL → back to hidden inputs
+    // ────────────────────────────────────────────
+    function saveChanges() {
+
+      var modalInputs = document.querySelectorAll('#edit-form input[type="number"]');
+
+      modalInputs.forEach((modalInput, index) => {
+        currentEditingInput[index].value = modalInput.value;
+      });
+
+      $('#editModal').modal('hide');
+      generateStatements();
+    }
+
+
+    // ────────────────────────────────────────────
+    // HELPER — get classifier name from the table
+    // Returns the value of the first .classifier-name-input found
+    // ────────────────────────────────────────────
+    function getClassifierName() {
+      var input = document.querySelector('.classifier-name-input');
+      return input ? input.value.trim() || 'Classifier' : 'Classifier';
+    }
+
+    function getClassifierOutput() {
+      var input = document.querySelector('.classifier-output-input');
+      return input ? input.value.trim() || 'Pass' : 'Pass';
+    }
+
+
+    // ────────────────────────────────────────────
+    // CONSTRUCT VISIBLE FILTER STATEMENT
+    // Uses .classification and optional ROI bounds
+    // Appends classifier check if checkbox is ticked
+    // ────────────────────────────────────────────
+    function constructFilterStatement(row) {
+
+      const detectorName     = row.cells[1].querySelector('input[type="text"]').value;
+      const classificationVal = row.cells[2].querySelector('input[type="text"]').value;
+
+      // Confidence threshold (detector)
+      const detConfInput = row.cells[1].querySelector('.det-conf-input');
+      const detConf      = detConfInput && detConfInput.value !== '' ? parseFloat(detConfInput.value) : null;
+
+      // Quantity (min count)
+      const qtyInput = row.cells[2].querySelector('.qty-input');
+      const qty      = qtyInput && qtyInput.value !== '' ? parseInt(qtyInput.value) : null;
+
+      let cond = `.classification == "${classificationVal}"`;
+      if (detConf !== null && !isNaN(detConf)) cond += ` and (.confidence >= ${(detConf / 100).toFixed(2)})`;
+
+      // Append any non-zero ROI conditions
+      row.cells[3].querySelectorAll('input[type="number"]').forEach((input, i) => {
+        const v = input.value;
+        if (v !== "" && v !== "0") {
+          switch (i) {
+            case 0: cond += ` and (.x >= ${v})`;         break;
+            case 1: cond += ` and (.y >= ${v})`;         break;
+            case 2: cond += ` and ((.x + .w) <= ${v})`; break;
+            case 3: cond += ` and ((.y + .h) <= ${v})`; break;
+            case 4: cond += ` and (.w <= ${v})`;         break;
+            case 5: cond += ` and (.w >= ${v})`;         break;
+            case 6: cond += ` and (.h <= ${v})`;         break;
+            case 7: cond += ` and (.h >= ${v})`;         break;
+          }
+        }
+      });
+
+      // Use length >= N for quantity, else | any
+      if (qty !== null && !isNaN(qty) && qty >= 1) {
+        return `([."${detectorName}".output[] | select(${cond})] | length == ${qty})`;
+      }
+      return `([."${detectorName}".output[] | select(${cond})] | any)`;
+    }
+
+
+    // ────────────────────────────────────────────
+    // CONSTRUCT PASS FILTER STATEMENT
+    // Builds pass conditions from per-row checkboxes:
+    //   classify          → classifier output == PassOutputName
+    //   classify not vis  → classifier output == "not_visible"
+    //   detector model    → detector output == classification
+    // ────────────────────────────────────────────
+    function constructPassFilterStatement() {
+
+      const classifierName   = getClassifierName();
+      const classifierOutput = getClassifierOutput();
+      const table            = document.getElementById("jq-table");
+      const objectRows       = Array.from(table.querySelectorAll('tbody tr')).filter(
+        r => !r.dataset.rowType
+      );
+
+      if (objectRows.length === 0) return '';
+
+      // Model type is global — read from navbar dropdown
+      const globalSel = document.getElementById('global-model-type');
+      const modelType = globalSel ? globalSel.value : '';
+
+      let stmts = [];
+
+      if (modelType === 'classifier') {
+        // Detector Classifier Model — per-row classify checkboxes, each with own classifier name
+        objectRows.forEach(r => {
+          const classifyCb    = r.cells[3] && r.cells[3].querySelector('.classify-cb');
+          const nameInput     = r.cells[3] && r.cells[3].querySelector('.row-classifier-name-input');
+          const clsConfInput  = r.cells[3] && r.cells[3].querySelector('.cls-conf-input');
+          const qtyInput      = r.cells[2] && r.cells[2].querySelector('.qty-input');
+          const rowClassifier = nameInput ? (nameInput.value.trim() || classifierName) : classifierName;
+          const clsConf       = clsConfInput && clsConfInput.value !== '' ? parseFloat(clsConfInput.value) : null;
+          const qty           = qtyInput && qtyInput.value !== '' ? parseInt(qtyInput.value) : null;
+          if (classifyCb && classifyCb.checked) {
+            let cond = `.classification == "${classifierOutput}"`;
+            if (clsConf !== null && !isNaN(clsConf)) cond += ` and (.confidence >= ${(clsConf / 100).toFixed(2)})`;
+            if (qty !== null && !isNaN(qty) && qty >= 1) {
+              stmts.push(`([."${rowClassifier}".output[] | select(${cond})] | length == ${qty})`);
+            } else {
+              stmts.push(`([."${rowClassifier}".output[] | select(${cond})] | any)`);
+            }
+          }
+        });
+      } else if (modelType === 'detector') {
+        // Detector Only Model — one detector statement per object row
+        objectRows.forEach(r => {
+          const detectorName      = r.cells[1].querySelector('input[type="text"]').value;
+          const classificationVal = r.cells[2].querySelector('input[type="text"]').value;
+          const detConfInput      = r.cells[1].querySelector('.det-conf-input');
+          const qtyInput          = r.cells[2].querySelector('.qty-input');
+          const detConf           = detConfInput && detConfInput.value !== '' ? parseFloat(detConfInput.value) : null;
+          const qty               = qtyInput && qtyInput.value !== '' ? parseInt(qtyInput.value) : null;
+          let cond = `.classification == "${classificationVal}"`;
+          if (detConf !== null && !isNaN(detConf)) cond += ` and (.confidence >= ${(detConf / 100).toFixed(2)})`;
+          if (qty !== null && !isNaN(qty) && qty >= 1) {
+            stmts.push(`([."${detectorName}".output[] | select(${cond})] | length == ${qty})`);
+          } else {
+            stmts.push(`([."${detectorName}".output[] | select(${cond})] | any)`);
+          }
+        });
+      }
+
+      // Per-row: classify as not visible and fail — each row independently
+      objectRows.forEach(r => {
+        const detectorName      = r.cells[1].querySelector('input[type="text"]').value;
+        const classificationVal = r.cells[2].querySelector('input[type="text"]').value;
+        const classifyNotVisCb  = r.cells[3] && r.cells[3].querySelector('.classify-not-visible-cb');
+        const failCb            = r.cells[3] && r.cells[3].querySelector('.fail-cb');
+
+        if (classifyNotVisCb && classifyNotVisCb.checked) {
+          stmts.push(`([."${classifierName}".output[] | select(.classification == "not_visible")] | any)`);
+        }
+        if (failCb && failCb.checked) {
+          stmts.push(`([."${detectorName}".output[] | select(.classification != "${classificationVal}")] | any)`);
+        }
+      });
+
+      // Option codes — append each active code to pass
+      document.querySelectorAll('.option-code-input').forEach(inp => {
+        const code = inp.value.trim();
+        if (code) stmts.push(`(.option_codes // [] | contains(["${code}"]))`);
+      });
+
+      // Deduplicate
+      stmts = [...new Set(stmts)];
+
+      return stmts.join('\n\nand ');
+    }
+
+
+    // ────────────────────────────────────────────
+    // GENERATE NOT-VISIBLE STATEMENTS
+    // Rows with not-visible-det-cb or not-visible-cls-cb checked
+    // ────────────────────────────────────────────
+    function generateNotVisibleStatements() {
+
+      const table      = document.getElementById("jq-table");
+      const classifierName   = getClassifierName();
+      const classifierOutput = getClassifierOutput();
+      const objectRows = Array.from(table.querySelectorAll('tbody tr')).filter(
+        r => !r.dataset.rowType
+      );
+
+      let stmts = [];
+
+      objectRows.forEach(r => {
+        const detectorName      = r.cells[1].querySelector('input[type="text"]').value;
+        const classificationVal = r.cells[2].querySelector('input[type="text"]').value;
+        const detConfInput      = r.cells[1].querySelector('.det-conf-input');
+        const detConf           = detConfInput && detConfInput.value !== '' ? parseFloat(detConfInput.value) : null;
+        const nameInput         = r.cells[3] && r.cells[3].querySelector('.row-classifier-name-input');
+        const rowClassifier     = nameInput ? (nameInput.value.trim() || classifierName) : classifierName;
+        const clsConfInput      = r.cells[3] && r.cells[3].querySelector('.cls-conf-input');
+        const clsConf           = clsConfInput && clsConfInput.value !== '' ? parseFloat(clsConfInput.value) : null;
+
+        const notVisDet = r.cells[3] && r.cells[3].querySelector('.not-visible-det-cb');
+        const notVisCls = r.cells[3] && r.cells[3].querySelector('.not-visible-cls-cb');
+
+        if (notVisDet && notVisDet.checked) {
+          let cond = `.classification == "${classificationVal}"`;
+          if (detConf !== null && !isNaN(detConf)) cond += ` and (.confidence >= ${(detConf / 100).toFixed(2)})`;
+          stmts.push(`([."${detectorName}".output[] | select(${cond})] | any)`);
+        }
+        if (notVisCls && notVisCls.checked) {
+          let cond = `.classification == "${classifierOutput}"`;
+          if (clsConf !== null && !isNaN(clsConf)) cond += ` and (.confidence >= ${(clsConf / 100).toFixed(2)})`;
+          stmts.push(`([."${rowClassifier}".output[] | select(${cond})] | any)`);
+        }
+      });
+
+      stmts = [...new Set(stmts)];
+      return stmts.length > 0 ? stmts.join('\n\nand ') : null;
+    }
+
+
+    // ────────────────────────────────────────────
+    // GENERATE VISIBLE STATEMENTS (per VS column)
+    // ────────────────────────────────────────────
+    function generateVisibleStatements() {
+
+      const table      = document.getElementById("jq-table");
+      const headerRow  = table.querySelector('thead tr');
+      const objectRows = Array.from(table.querySelectorAll('tbody tr')).filter(
+        r => !r.dataset.rowType
+      );
+
+      let statements = [];
+
+      // Get all VS column indices from the header
+      const vsIndices = [];
+      Array.from(headerRow.cells).forEach((cell, idx) => {
+        if (cell.classList.contains('vs-header')) vsIndices.push(idx);
+      });
+
+      vsIndices.forEach(j => {
+        let colStmts = [];
+
+        objectRows.forEach(row => {
+          const cell = row.cells[j];
+          const cb   = cell && cell.querySelector('input[type="checkbox"]');
+          if (cb && cb.checked) {
+            colStmts.push(constructFilterStatement(row));
+          }
+        });
+
+        if (colStmts.length > 0) {
+          const joined = colStmts.length > 1
+            ? colStmts.join("\n\nand ")
+            : colStmts[0];
+          statements.push(joined);
+        }
+      });
+
+      return statements;
+    }
+
+
+    // ────────────────────────────────────────────
+    // GENERATE PASS STATEMENTS (per VS column)
+    // ────────────────────────────────────────────
+    function generatePassStatements() {
+
+      // Pass is built from per-row checkboxes — one combined statement
+      const stmt = constructPassFilterStatement();
+      return stmt ? [stmt] : [];
+    }
+
+
+    // ────────────────────────────────────────────
+    // COMBINE AND DISPLAY IN QUERY TEXTAREA
+    // ────────────────────────────────────────────
+    function combineAndDisplayResults(visibleStatements, passStatements) {
+
+      const visibleJoined = visibleStatements.length > 1
+        ? visibleStatements.join("\n\nor ")
+        : (visibleStatements[0] || "");
+
+      const passJoined = passStatements.length > 1
+        ? passStatements.join("\n\nor ")
+        : (passStatements[0] || "");
+
+      let output = "{\n\n";
+      output += `"visible":\n\n`;
+      output += `(${visibleJoined}\n\n),\n\n`;
+      output += `"pass": (\n\n`;
+      output += `${passJoined}\n\n`;
+      output += `)`;
+
+      const notVisStmt = generateNotVisibleStatements();
+      if (notVisStmt) {
+        output += `,\n\n"not_visible": (\n\n${notVisStmt}\n\n)`;
+      }
+
+      output += `\n\n}`;
+
+      document.getElementById("filter").value = output;
+      jq();
+      delayedJq();
+    }
+
+
+    // ────────────────────────────────────────────
+    // MAIN GENERATE FUNCTION
+    // ────────────────────────────────────────────
+    function generateStatements() {
+      try {
+        const visible = generateVisibleStatements();
+        const pass    = generatePassStatements();
+
+        combineAndDisplayResults(visible, pass);
+
+      } catch (err) {
+        console.error("generateStatements error:", err);
+      }
+    }
+
+
+    // ────────────────────────────────────────────
+    // IMAGE CROPPER (ROI modal)
+    // ────────────────────────────────────────────
+    document.getElementById('imageInput').addEventListener('change', function(event) {
+
+      var files = event.target.files;
+      if (!files || !files.length) return;
+
+      var reader = new FileReader();
+
+      reader.onload = function(e) {
+
+        var image = document.getElementById('image');
+        image.src = e.target.result;
+
+        if (window.cropper) window.cropper.destroy();
+
+        window.cropper = new Cropper(image, {
+          viewMode: 2,
+          dragMode: 'none',
+          zoomable: false,
+          scalable: false,
+          toggleDragModeOnDblclick: false,
+          aspectRatio: NaN,
+          crop(evt) {
+            const set = (t, v) => {
+              const el = document.querySelector(`[title="${t}"]`);
+              if (el) el.value = Math.round(v);
+            };
+            set('Attribute 1', evt.detail.x);
+            set('Attribute 2', evt.detail.y);
+            set('Attribute 3', evt.detail.x + evt.detail.width);
+            set('Attribute 4', evt.detail.y + evt.detail.height);
+          }
+        });
+      };
+
+      reader.readAsDataURL(files[0]);
+    });
+
+
+    // ════════════════════════════════════════════════════════════════
+    // GUIDED TOUR
+    // ════════════════════════════════════════════════════════════════
+
+    const TOUR_STEPS = [
+      {
+        target: '#global-model-type',
+        title: 'Step 1 — Model Type',
+        body: 'Start here! Select what kind of model you are building a filter for.',
+        tip: '🔵 Detector Only — detects objects (e.g. is a bolt present?)<br>🟢 Detector + Classifier — detects AND classifies (e.g. is the bolt tight?)',
+        position: 'below',
+      },
+      {
+        target: '#jq-table thead th:nth-child(2)',
+        title: 'Step 2 — Detector Name',
+        body: 'Enter the name of your detector model exactly as it appears in the JSON output (e.g. <code>BoltDetector</code>).',
+        tip: '💡 This must match the key name in your JSON payload.',
+        position: 'below',
+      },
+      {
+        target: '.det-conf-input',
+        title: 'Step 3 — Confidence Threshold',
+        body: 'Set a minimum confidence score (0–100%) that a detection must meet to be counted.<br><br>For example, entering <b>80</b> means the model must be at least <b>80% confident</b> before the detection is included in the filter.<br><br>Leave blank to accept all detections regardless of confidence.',
+        tip: '💡 This adds <code>.confidence &gt;= 0.80</code> inside the <code>select()</code> — only high-confidence detections count.<br><br>🔵 <b>det conf</b> — applies to the detector<br>🟢 <b>conf</b> (under classify) — applies to the classifier',
+        position: 'right',
+      },
+      {
+        target: '#jq-table thead th:nth-child(3)',
+        title: 'Step 4 — Thing (Classification)',
+        body: 'Enter the classification label you want to detect (e.g. <code>bolt</code>, <code>wire</code>).<br><br>Use <b>qty</b> if you need an exact count of that object — e.g. entering <b>7</b> generates <code>| length == 7</code>.',
+        tip: '💡 Leave qty blank to use the default <code>| any</code> check.',
+        position: 'below',
+      },
+      {
+        target: '#jq-table thead th:nth-child(4)',
+        title: 'Step 5 — Pass Options',
+        body: 'Configure what makes this object count toward the <b>pass</b> and <b>not_visible</b> criteria.<br><br><b>classify</b> — use classifier output for pass<br><b>fail</b> — object present means fail<br><b>not visible (det/cls)</b> — output a not_visible key<br><b>add ROI</b> — restrict to a region of the image',
+        tip: '💡 You can mix and match options per row.',
+        position: 'left',
+      },
+      {
+        target: '#jq-table thead td.vs-header',
+        title: 'Step 6 — VS (Visibility Statement)',
+        body: 'Tick the checkbox in the VS column for each object that should be included in the <b>visible</b> output key.<br><br>Add more VS columns with the <b>+ Add Visibility Statement</b> button to create multiple visibility scenarios joined by <code>or</code>.',
+        tip: '💡 Multiple VS columns = "visible if scene A OR scene B".',
+        position: 'left',
+      },
+      {
+        target: '#option-codes-panel',
+        title: 'Step 7 — Option Codes',
+        body: 'If this filter should only apply to vehicles with specific option codes, add them here. Each code adds a <code>contains</code> check to the pass criteria.',
+        tip: '💡 Example: <code>ABC123</code> → <code>.option_codes | contains(["ABC123"])</code>',
+        position: 'below',
+      },
+      {
+        target: '#query',
+        title: 'Step 8 — Generated Query',
+        body: 'This is your auto-generated JQ filter. It updates live as you fill in the table.<br><br>You can also edit it manually here to fine-tune the output.',
+        tip: '💡 Copy this into your JQ filter field in the labeling tool.',
+        position: 'above',
+      },
+      {
+        target: '#input',
+        title: 'Step 9 — Test It!',
+        body: 'Paste a real JSON payload here to test your filter. The result appears instantly on the right.',
+        tip: '💡 Grab a sample JSON from your dataset and paste it in to verify the filter works correctly.',
+        position: 'above',
+      },
+    ];
+
+    let tourStep = 0;
+    let tourActive = false;
+
+    function startTour() {
+      tourStep = 0;
+      tourActive = true;
+      // Remove auto-dismiss hint if present (tour manages its own model hint step)
+      const existingBubble = document.getElementById('model-hint-bubble');
+      if (existingBubble) existingBubble.remove();
+
+      document.getElementById('tour-overlay').classList.add('active');
+      document.getElementById('tour-spotlight').style.display = 'block';
+      document.getElementById('tour-card').style.display = 'block';
+      document.getElementById('tour-card').style.animation = 'tourFadeIn 0.3s ease';
+
+      renderTourStep();
+    }
+
+    function endTour() {
+      tourActive = false;
+      document.getElementById('tour-overlay').classList.remove('active');
+      document.getElementById('tour-spotlight').style.display = 'none';
+      document.getElementById('tour-card').style.display = 'none';
+      try { localStorage.setItem('techtool-hint-dismissed', '1'); } catch(e) {}
+    }
+
+    function tourNext() {
+      if (tourStep < TOUR_STEPS.length - 1) {
+        tourStep++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    }
+
+    function tourPrev() {
+      if (tourStep > 0) {
+        tourStep--;
+        renderTourStep();
+      }
+    }
+
+    function renderTourStep() {
+      const step   = TOUR_STEPS[tourStep];
+      const total  = TOUR_STEPS.length;
+      const target = document.querySelector(step.target);
+
+      // ── Render card content first (so we can measure its height) ──
+      const isLast  = tourStep === total - 1;
+      const isFirst = tourStep === 0;
+      const pct     = ((tourStep + 1) / total * 100).toFixed(1);
+
+      const dots = Array.from({length: total}).map((_, i) =>
+        `<div class="tc-dot ${i === tourStep ? 'active' : ''}"></div>`
+      ).join('');
+
+      const card = document.getElementById('tour-card');
+      card.innerHTML = `
+        <div class="tc-header">
+          <span class="tc-wheel">🎡</span>
+          <span class="tc-title">${step.title}</span>
+          <span class="tc-step-badge">${tourStep + 1} / ${total}</span>
+        </div>
+        <div class="tc-progress">
+          <div class="tc-progress-bar" style="width:${pct}%"></div>
+        </div>
+        <div class="tc-body">
+          <p>${step.body}</p>
+          ${step.tip ? `<div class="tc-tip">${step.tip}</div>` : ''}
+        </div>
+        <div class="tc-footer">
+          <button class="tc-skip" onclick="endTour()">Skip tour</button>
+          <div class="tc-dots">${dots}</div>
+          ${!isFirst ? `<button class="tc-btn" onclick="tourPrev()">← Back</button>` : ''}
+          ${!isLast
+            ? `<button class="tc-btn tc-btn-primary" onclick="tourNext()">Next →</button>`
+            : `<button class="tc-btn tc-btn-finish" onclick="endTour()">✓ Done!</button>`}
+        </div>
+      `;
+
+      // ── Scroll target into view, then wait for scroll to settle ──
+      const spot = document.getElementById('tour-spotlight');
+
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Wait for smooth scroll to finish (~400ms), then lock spotlight + card
+        setTimeout(() => {
+          if (!tourActive) return;
+          placeSpotAndCard(step, target);
+        }, 420);
+      } else {
+        spot.style.display = 'none';
+        positionTourCard(step, null);
+      }
+    }
+
+    // Re-usable: measure fresh getBoundingClientRect after scroll settles
+    function placeSpotAndCard(step, target) {
+      const spot = document.getElementById('tour-spotlight');
+      const r    = target.getBoundingClientRect();
+      const pad  = 8;
+
+      // Spotlight is position:fixed — use viewport coords directly (no scrollY)
+      spot.style.top     = (r.top    - pad) + 'px';
+      spot.style.left    = (r.left   - pad) + 'px';
+      spot.style.width   = (r.width  + pad * 2) + 'px';
+      spot.style.height  = (r.height + pad * 2) + 'px';
+      spot.style.display = 'block';
+
+      positionTourCard(step, target);
+    }
+
+    function positionTourCard(step, target) {
+      const card    = document.getElementById('tour-card');
+      const cardW   = 340;
+      const cardH   = card.offsetHeight || 220;
+      const vw      = window.innerWidth;
+      const vh      = window.innerHeight;
+      const margin  = 16;
+
+      let top, left;
+
+      if (target) {
+        const r = target.getBoundingClientRect();
+        if (step.position === 'below') {
+          top  = r.bottom + margin + 10;
+          left = r.left + r.width / 2 - cardW / 2;
+        } else if (step.position === 'above') {
+          top  = r.top - cardH - margin - 10;
+          left = r.left + r.width / 2 - cardW / 2;
+        } else if (step.position === 'left') {
+          top  = r.top + r.height / 2 - cardH / 2;
+          left = r.left - cardW - margin - 10;
+        } else if (step.position === 'right') {
+          top  = r.top + r.height / 2 - cardH / 2;
+          left = r.right + margin + 10;
+        } else {
+          top  = r.bottom + margin + 10;
+          left = r.left + r.width / 2 - cardW / 2;
+        }
+      } else {
+        top  = vh / 2 - cardH / 2;
+        left = vw / 2 - cardW / 2;
+      }
+
+      // Keep card within viewport
+      left = Math.max(margin, Math.min(left, vw - cardW - margin));
+      top  = Math.max(margin, Math.min(top,  vh - cardH - margin));
+
+      card.style.top  = top  + 'px';
+      card.style.left = left + 'px';
+    }
+
+    // Close tour on overlay click
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('tour-overlay').addEventListener('click', endTour);
+    });
+
+    // Re-lock spotlight on window resize
+    window.addEventListener('resize', () => {
+      if (!tourActive) return;
+      const step   = TOUR_STEPS[tourStep];
+      const target = document.querySelector(step.target);
+      if (target) placeSpotAndCard(step, target);
+    });
+
+  </script>
+
+  <!-- ── GUIDED TOUR DOM ── -->
+  <div id="tour-overlay"></div>
+  <div id="tour-spotlight" style="display:none;"></div>
+  <div id="tour-card"     style="display:none;"></div>
+
+</body>
+</html>
